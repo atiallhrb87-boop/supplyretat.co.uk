@@ -1,0 +1,6 @@
+{
+  "name": "ApexPeptides UK - Retatrutide & Research Peptides Platform",
+  "description": "High-purity UK research peptides platform featuring Retatrutide vials and multi-dose pens, HPLC/MS certified batch reports, interactive reconstitution calculator, and enterprise SEO architecture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

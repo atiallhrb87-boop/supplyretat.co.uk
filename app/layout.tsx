@@ -57,6 +57,9 @@ export const metadata: Metadata = {
     images: [`${BASE_URL}/images/hero_retatrutide_laboratory_1797450232237.jpg`],
     creator: '@ApexPeptidesUK',
   },
+  verification: {
+    google: 'htwVqNXH9UEnzzG1t2HLR7hThfsfu_M4080BXYIXd5Y',
+  },
   robots: {
     index: true,
     follow: true,

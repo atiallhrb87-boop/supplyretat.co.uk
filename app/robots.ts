@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
 
-const BASE_URL = process.env.APP_URL || 'https://ais-dev-36vfb3qfgydkoxnifycere-211561868014.europe-west2.run.app';
+const BASE_URL = 'https://www.supplyretat.co.uk';
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -10,6 +10,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
         disallow: [
           '/api/*',
+          '/inbox',
           '/cart/checkout*',
           '/*?*sort=*',
           '/*?*price=*',
@@ -24,6 +25,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
         disallow: [
           '/api/*',
+          '/inbox',
           '/cart/checkout*',
           '/*?*sort=*',
           '/*?*price=*',

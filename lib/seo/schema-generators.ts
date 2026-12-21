@@ -1,6 +1,6 @@
 import { Product, ResearchArticle } from '@/lib/types';
 
-const SITE_URL = process.env.APP_URL || 'https://ais-dev-36vfb3qfgydkoxnifycere-211561868014.europe-west2.run.app';
+const SITE_URL = 'https://www.supplyretat.co.uk';
 
 export function generateOrganizationSchema() {
   return {

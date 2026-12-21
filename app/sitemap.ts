@@ -3,15 +3,15 @@ import { PRODUCTS } from '@/lib/data/products';
 import { CATEGORIES } from '@/lib/data/categories';
 import { ARTICLES } from '@/lib/data/articles';
 
-const BASE_URL = process.env.APP_URL || 'https://ais-dev-36vfb3qfgydkoxnifycere-211561868014.europe-west2.run.app';
+const BASE_URL = 'https://www.supplyretat.co.uk';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const currentDate = new Date().toISOString();
+  const currentDate = new Date().toISOString().split('T')[0];
 
   // 1. Core High-Priority Navigation Pages
   const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: BASE_URL,
+      url: `${BASE_URL}/`,
       lastModified: currentDate,
       changeFrequency: 'daily',
       priority: 1.0,
@@ -85,5 +85,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...categoryRoutes, ...productRoutes, ...articleRoutes];
+  const allRoutes = [...staticRoutes, ...categoryRoutes, ...productRoutes, ...articleRoutes];
+  const dedupedRoutes = Array.from(
+    new Map(allRoutes.map((entry) => [entry.url, entry])).values()
+  );
+
+  return dedupedRoutes;
 }

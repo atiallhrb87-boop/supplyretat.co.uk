@@ -55,10 +55,10 @@ export default function HomePage() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'SUPPLY-RETA',
-    url: process.env.APP_URL || 'https://ais-dev-36vfb3qfgydkoxnifycere-211561868014.europe-west2.run.app',
+    url: 'https://www.supplyretat.co.uk',
     potentialAction: {
       '@type': 'SearchAction',
-      target: `${process.env.APP_URL || ''}/products/{search_term_string}`,
+      target: 'https://www.supplyretat.co.uk/products/{search_term_string}',
       'query-input': 'required name=search_term_string',
     },
   };

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-const BASE_URL = process.env.APP_URL || 'https://ais-dev-36vfb3qfgydkoxnifycere-211561868014.europe-west2.run.app';
+const BASE_URL = 'https://www.supplyretat.co.uk';
 
 interface MetaOptions {
   title: string; // Strictly <= 60 chars

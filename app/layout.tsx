@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import AppShell from '@/components/layout/AppShell';
 
-const BASE_URL = process.env.APP_URL || 'https://ais-dev-36vfb3qfgydkoxnifycere-211561868014.europe-west2.run.app';
+const BASE_URL = 'https://www.supplyretat.co.uk';
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -32,12 +32,12 @@ export const metadata: Metadata = {
     telephone: true,
   },
   alternates: {
-    canonical: BASE_URL,
+    canonical: `${BASE_URL}/`,
   },
   openGraph: {
     title: 'ApexPeptides UK - Retatrutide & Research Peptides Platform',
     description: 'High-purity UK research peptides platform featuring Retatrutide vials and multi-dose pens, HPLC/MS certified batch reports, interactive reconstitution calculator, and enterprise SEO architecture.',
-    url: BASE_URL,
+    url: `${BASE_URL}/`,
     siteName: 'ApexPeptides UK',
     locale: 'en_GB',
     type: 'website',

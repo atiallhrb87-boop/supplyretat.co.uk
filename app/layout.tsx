@@ -57,9 +57,6 @@ export const metadata: Metadata = {
     images: [`${BASE_URL}/images/hero_retatrutide_laboratory_1797450232237.jpg`],
     creator: '@ApexPeptidesUK',
   },
-  verification: {
-    google: 'htwVqNXH9UEnzzG1t2HLR7hThfsfu_M4080BXYIXd5Y',
-  },
   robots: {
     index: true,
     follow: true,
@@ -87,6 +84,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
+      <head>
+        <meta
+          name="google-site-verification"
+          content="htwVqNXH9UEnzzG1t2HLR7hThfsfu_M4080BXYIXd5Y"
+        />
+      </head>
       <body className="bg-slate-950 text-slate-100 antialiased selection:bg-cyan-500 selection:text-slate-950" suppressHydrationWarning>
         <AppShell>{children}</AppShell>
       </body>

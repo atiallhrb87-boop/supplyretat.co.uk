@@ -121,6 +121,10 @@ Log: support@supplyretat.co.uk`;
           })
         );
       }
+      if (!res.ok || !data.success || !data.emailSent) {
+        console.error('Protocol email failed:', data.error);
+        return;
+      }
       setProtocolEmailed(true);
       setTimeout(() => setProtocolEmailed(false), 3000);
     } catch (err) {

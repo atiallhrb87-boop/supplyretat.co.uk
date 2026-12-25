@@ -11,6 +11,7 @@ export default function CartDrawer() {
   const [checkoutStep, setCheckoutStep] = useState<'cart' | 'checkout' | 'success'>('cart');
   const [isSubmittingOrder, setIsSubmittingOrder] = useState(false);
   const [orderReference, setOrderReference] = useState('');
+  const [orderError, setOrderError] = useState('');
   const [formData, setFormData] = useState({
     institution: 'Cambridge Bioscience Laboratory',
     researcherName: 'Dr. Marcus Vance',
@@ -32,6 +33,7 @@ export default function CartDrawer() {
   const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmittingOrder(true);
+    setOrderError('');
 
     const generatedRef = `#SR-UK-${Date.now().toString().slice(-4)}`;
     setOrderReference(generatedRef);
@@ -80,10 +82,18 @@ export default function CartDrawer() {
         );
       }
 
+      if (!res.ok || !data.success || !data.emailSent) {
+        throw new Error(
+          data.error || 'Could not dispatch order email via Zoho Mail. Please contact support@supplyretat.co.uk or WhatsApp.'
+        );
+      }
+
       setCheckoutStep('success');
-    } catch (err) {
-      console.error(err);
-      setCheckoutStep('success');
+    } catch (err: any) {
+      console.error('Order email dispatch failed:', err);
+      setOrderError(
+        err?.message || 'Order email could not be sent via Zoho Mail. Please try again or contact support@supplyretat.co.uk.'
+      );
     } finally {
       setIsSubmittingOrder(false);
     }
@@ -234,6 +244,24 @@ export default function CartDrawer() {
                 <div className="p-3 bg-cyan-950/30 border border-cyan-800/40 rounded-lg text-xs text-cyan-300">
                   <strong>UK Research Delivery Guarantee:</strong> All orders undergo cold-chain packaging and dispatch via Royal Mail Special Delivery Guaranteed by 1:00 PM.
                 </div>
+
+                {orderError && (
+                  <div className="p-3 bg-rose-950/50 border border-rose-700/60 rounded-lg text-xs text-rose-200 space-y-1.5">
+                    <div className="font-semibold text-rose-300">Order email could not be sent</div>
+                    <p className="text-[11px] leading-relaxed text-rose-200/90">{orderError}</p>
+                    <p className="text-[11px] text-slate-300">
+                      You can also send your order directly to{' '}
+                      <a href="mailto:support@supplyretat.co.uk" className="text-cyan-300 underline">
+                        support@supplyretat.co.uk
+                      </a>{' '}
+                      or via{' '}
+                      <a href="https://wa.me/447480278486" target="_blank" rel="noopener noreferrer" className="text-emerald-400 underline">
+                        WhatsApp
+                      </a>
+                      .
+                    </p>
+                  </div>
+                )}
 
                 <div className="space-y-3 text-xs">
                   <div>

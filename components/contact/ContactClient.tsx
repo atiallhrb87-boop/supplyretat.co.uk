@@ -43,8 +43,8 @@ export default function ContactClient() {
       });
 
       const data = await res.json();
-      if (!res.ok || !data.success) {
-        throw new Error(data.error || 'Failed to transmit inquiry.');
+      if (!res.ok || !data.success || !data.emailSent) {
+        throw new Error(data.error || 'Failed to transmit inquiry via Zoho Mail.');
       }
 
       setDeliveredDetails(data);

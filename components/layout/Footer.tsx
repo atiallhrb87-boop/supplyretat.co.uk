@@ -8,10 +8,12 @@ export default function Footer() {
   const [quickForm, setQuickForm] = useState({ name: '', email: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [quickError, setQuickError] = useState('');
 
   const handleQuickSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setQuickError('');
 
     try {
       const res = await fetch('/api/forms/submit', {
@@ -38,10 +40,13 @@ export default function Footer() {
           })
         );
       }
+      if (!res.ok || !data.success || !data.emailSent) {
+        throw new Error(data.error || 'Failed to send email via Zoho Mail.');
+      }
       setSubmitted(true);
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
-      setSubmitted(true);
+      setQuickError(err?.message || 'Failed to send inquiry. Please email support@supplyretat.co.uk directly.');
     } finally {
       setIsSubmitting(false);
     }
@@ -144,6 +149,11 @@ export default function Footer() {
               </div>
             ) : (
               <form onSubmit={handleQuickSubmit} className="space-y-2">
+                {quickError && (
+                  <div className="p-2 bg-rose-950/50 border border-rose-800/60 rounded text-[11px] text-rose-300">
+                    {quickError}
+                  </div>
+                )}
                 <div className="grid grid-cols-2 gap-2">
                   <input
                     type="text"

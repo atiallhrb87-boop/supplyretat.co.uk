@@ -216,10 +216,12 @@ function CoaRequestInlineForm({ product }: { product: Product }) {
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [email, setEmail] = React.useState('');
   const [name, setName] = React.useState('');
+  const [requestError, setRequestError] = React.useState('');
 
   const handleRequestSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setRequestError('');
 
     try {
       const res = await fetch('/api/forms/submit', {
@@ -250,10 +252,13 @@ function CoaRequestInlineForm({ product }: { product: Product }) {
           })
         );
       }
+      if (!res.ok || !data.success || !data.emailSent) {
+        throw new Error(data.error || 'Failed to send COA request via Zoho Mail.');
+      }
       setSubmitted(true);
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
-      setSubmitted(true);
+      setRequestError(err?.message || 'Could not send request. Please email support@supplyretat.co.uk directly.');
     } finally {
       setIsSubmitting(false);
     }
@@ -284,6 +289,11 @@ function CoaRequestInlineForm({ product }: { product: Product }) {
   if (showForm) {
     return (
       <form onSubmit={handleRequestSubmit} className="space-y-3">
+        {requestError && (
+          <div className="p-2 bg-rose-950/50 border border-rose-800/60 rounded-lg text-[11px] text-rose-300">
+            {requestError}
+          </div>
+        )}
         <div className="text-xs text-cyan-400 font-semibold flex items-center justify-between">
           <span>Request Raw Spectral Data to support@supplyretat.co.uk</span>
           <button
